@@ -5,33 +5,33 @@
 | **Organisatsioon** | NordicTech OÜ (CyberFleet 2026) |
 | **Õppuse tüüp** | Punane vs. sinine tiim (E-ITS DER.3 turvaõppus) |
 | **Ründeskript** | `scripts/chaos_attack.sh` (ülesande KS 7.0 skript, vt p 6) |
-| **Proovikord** | 21.11.2026, 17:07:58 UTC |
-| **Tulemus** | **4/4 intsidenti avastatud ja likvideeritud, rünnakust täieliku taasteni 35 s** (nõue: 5 min) |
-| **Tõendid** | `docs/evidence/week4_05_audit_under_attack.txt`, `docs/evidence/week4_07_incident_response.txt`, `docs/img/*.png` |
+| **Proovikord** | 27.11.2026, 09:05:13 (Eesti aeg), kontrollis Herman · Windows, Docker Desktop + WSL 2 |
+| **Tulemus** | **4/4 intsidenti avastatud ja likvideeritud, rünnakust täieliku taasteni 198 s** (käsud sisestati käsitsi; nõue: 5 min) |
+| **Tõendid** | `docs/evidence/week4_*.png` (Hermani ekraanipildid), `docs/evidence/milestone_checklist.md`, `docs/evidence/week4_*.txt` |
 
-> Kaitsmisel korratakse sama protsessi; selle raporti ajad on proovikorra tegelikud mõõtmised.
+> Ajad on Hermani kontrolli tegelikud mõõtmised. Kõik käsud sisestati käsitsi ja vahepeal tehti ekraanipilte,
+> seega aeg sisaldab ka inimese tegevust. Kaitsmisel korratakse sama protsessi.
 
 ## 1. Kokkuvõte
 
 Ründeskript tekitas seadmepargis neli intsidenti. Osquery HIDS (`05_security_audit.yml`)
-tuvastas kolm „nähtavat“ intsidenti 10 sekundiga ja kuvas need punaselt CMDB armatuurlaual.
+tuvastas kolm „nähtavat“ intsidenti 56 sekundiga ja kuvas need punaselt CMDB armatuurlaual.
 Taasteplaan `07_incident_response.yml` eemaldas tagaukse konto, tappis krüptokaevuri (näidis
 karantiini), sulges pordi 4444 ja taastas raamatupidaja 3 faili AES-256 krüpteeritud varukoopiast.
 Pärast seda rakendati turvapoliitika uuesti ja korduvaudit oli roheline.
 
-## 2. Ajajoon (UTC)
+## 2. Ajajoon (27.11.2026, Eesti aeg)
 
-| Aeg | T+ | Sündmus |
-|---|---|---|
-| 17:06:34 | — | Viimane öine/plaaniline varukoopia `cf_ws-fin-01_20261121T170634Z.tar.gz.enc` backup-vault'is |
-| **17:07:58** | 0 s | `chaos_attack.sh` käivitatakse |
-| 17:08:00 | 2 s | Kõik 4 intsidenti aktiivsed |
-| 17:08:00 | 2 s | `ansible-playbook playbooks/05_security_audit.yml` |
-| **17:08:09** | **11 s** | Armatuurlaud: **5 punast häiret** 3 seadmes (vt `docs/img/cmdb_under_attack.png`) |
-| 17:08:12 | 14 s | `ansible-playbook playbooks/07_incident_response.yml` |
-| 17:08:15 | 17 s | Isoleerimine + likvideerimine + failide taaste lõpetatud (3 s) |
-| 17:08:15–17:08:33 | | Turvapoliitika (04) uuesti rakendatud kõigis 7 seadmes |
-| **17:08:34** | **35 s** | Korduvaudit: **🟢 0 häiret** (vt `docs/img/cmdb_after_recovery.png`) |
+| Aeg | T+ | Sündmus | Tõend |
+|---|---|---|---|
+| **09:05:13** | 0 s | `chaos_attack.sh` käivitatakse | `week4_attack_start_time.png` |
+| 09:05 | | `ansible-playbook playbooks/05_security_audit.yml` (käsitsi) | `week4_05_audit_start.png` |
+| **09:06:09** | **56 s** | Armatuurlaud: **5 punast häiret** 3 seadmes | `week4_dashboard_under_attack.png`, `week4_05_audit_findings.png` |
+| 09:06–09:07 | | `ansible-playbook playbooks/07_incident_response.yml` (käsitsi) | |
+| 09:07:54 | 161 s | 07 lõpetatud: likvideerimine, taaste, 04 uuesti; korduvaudit **🟢 0 häiret** | `week4_dashboard_recovered.png` |
+| **09:08:31** | **198 s** | Kontroll: `ws-fin-01` kaustas on 3 finantsfaili tagasi | `week4_07_fin_files_restored.png`, `week4_recovery_time.png` |
+
+Kõik failid on kaustas `docs/evidence/`.
 
 ## 3. Intsidendid, avastamine ja reageerimine
 
@@ -46,7 +46,7 @@ Pärast seda rakendati turvapoliitika uuesti ja korduvaudit oli roheline.
 ### Intsident 2 — mälus peidetud krüptokaevur `srv-app-01`
 - **Rünne:** `/bin/sleep` kopeeritakse `/tmp/xmr_miner`, käivitatakse ja binaar kustutatakse.
 - **Avastamine:**
-  - `SELECT pid, name, path FROM processes WHERE on_disk = 0` → `MALWARE xmr_miner pid 3151 … DELETED binary /tmp/xmr_miner`
+  - `SELECT pid, name, path FROM processes WHERE on_disk = 0` → `MALWARE xmr_miner pid 3434 … DELETED binary /tmp/xmr_miner`
   - lisareegel: protsessid, mis käivitati `/tmp`, `/var/tmp`, `/dev/shm` alt → `SUSPICIOUS sh -c cp /bin/sleep /tmp/xmr_miner …` (dropper)
 - **Reageerimine:** iga sellise protsessi `/proc/<pid>/exe` kopeeritakse karantiini
   `/root/quarantine/<aeg>_<nimi>_<pid>.bin` (õigused 000, SHA-256 logitakse — asitõend, E-ITS DER.2.2),
@@ -55,7 +55,7 @@ Pärast seda rakendati turvapoliitika uuesti ja korduvaudit oli roheline.
 ### Intsident 3 — volitamata port 4444 `kiosk-lobby`
 - **Rünne:** `python3 -m http.server 4444`
 - **Avastamine:** `listening_ports JOIN processes`; seadme lubatud pordid on `[22]` → `PORT 4444 (python3, 0.0.0.0)`
-- **Reageerimine:** `ss -ltnup` → pordi omanik-protsess tapetakse (`killed 'python3' (pid 1976)`).
+- **Reageerimine:** `ss -ltnup` → pordi omanik-protsess tapetakse (`killed 'python3'`).
   Lisaks rakendab 07 uuesti `04_hardening.yml`, mis taastab ka rikutud SSH-konfiguratsiooni
   (ründeskripti kommentaar „rikutakse SSH konfiguratsioon“).
 

@@ -132,7 +132,7 @@ Sama tabelina:
 | **OPS.1.3.M2/M3** Varundusplaan; **OPS.1.3.M10** Krüptograafia varundusel; **OPS.1.3.M11** Varukoopiate turve | AES-256-CBC (OpenSSL, PBKDF2 200k), SHA-256, backup-vault 0700, ainult šifreeritud tekst | `06_fleet_backup.yml` | ✅ |
 | **OPS.1.3.M8** Varunduse regulaarne testimine | taaste on osa 07-st, iga õppusega testitud | `07_incident_response.yml` | ✅ testitud |
 | **GRC.5.M7** Turvaline võtmehaldus | krüptovõti ainult hq-controlleri köites (0600), mitte kunagi varundusserveris ega Gitis | `06`, `.gitignore` | ⚠️ võtme koopia tuleb hoida ka võrguühenduseta (seif) |
-| **DER.2.1.M10** Intsidendi toime piiramine; **DER.2.1.M6** Töökeskkonna taastamine | 07: tagaukse kontode eemaldus, pahavara tapmine, pordi sulgemine, failide taaste | `07_incident_response.yml` | ✅ 35 s |
+| **DER.2.1.M10** Intsidendi toime piiramine; **DER.2.1.M6** Töökeskkonna taastamine | 07: tagaukse kontode eemaldus, pahavara tapmine, pordi sulgemine, failide taaste | `07_incident_response.yml` | ✅ 198 s (käsitsi) |
 | **DER.2.1.M16** Turvaintsidentide dokumenteerimine; **DER.2.2** asitõendid | `incident_*.json`, pahavara näidis karantiini (`/root/quarantine`) | `07`, `INCIDENT_REPORT.md` | ✅ |
 | **DER.3.M2/M5** Turvaõppused ja neist õppimine | Chaos Monkey õppus, leitud 2 viga ründeskriptis, parandused | `scripts/chaos_attack.sh`, `INCIDENT_REPORT.md` | ✅ |
 | **OPS.1.5.M3** Turvasündmuste logimine; **OPS.1.5.M6** Keskne logitaristu | auditi ajalugu `audit_*.json`, cron logid `/var/log/cyberfleet` | `05`, `04` | ⚠️ osaline (keskne SIEM puudub) |

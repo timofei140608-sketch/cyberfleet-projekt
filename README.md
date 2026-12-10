@@ -5,7 +5,7 @@ KS 7.0 lõpuprojekt: NordicTech OÜ klientseadmete pargi ehitamine, tsentraalne 
 
 - **8 konteinerit, 4 OS-i** (Ubuntu 24.04, Debian 12, Rocky Linux 9, Alpine 3.20) **3 võrgus** (Zero Trust)
 - **CMDB & Turvaseire armatuurlaud** → <http://localhost:8080>
-- Self-healing (cron), Osquery HIDS/FIM, AES-256 varundus, automaatne intsidendi taaste (**35 s**)
+- Self-healing (cron), Osquery HIDS/FIM, AES-256 varundus, automaatne intsidendi taaste (**198 s**, käsud sisestati käsitsi)
 
 | Dokument | Sisu |
 |---|---|

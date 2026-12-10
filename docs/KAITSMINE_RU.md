@@ -11,7 +11,7 @@
 6. **Атака:** `bash scripts/chaos_attack.sh`.
 7. `docker exec hq-controller ansible-playbook playbooks/05_security_audit.yml` → обновить страницу: **красные тревоги**
    (shadow_admin, xmr_miner, порт 4444).
-8. `docker exec hq-controller ansible-playbook playbooks/07_incident_response.yml` (~30 с) → страница **зелёная**,
+8. `docker exec hq-controller ansible-playbook playbooks/07_incident_response.yml` (около минуты) → страница **зелёная**,
    внизу отчёт о реагировании. `docker exec ws-fin-01 ls -l /home/raamatupidaja/Raamatupidamine_2026` → файлы на месте.
 
 ## Частые вопросы учителя и ответы
@@ -44,3 +44,6 @@
 ```bash
 docker compose down -v && bash setup.sh          # всё с нуля, ~3–5 минут
 ```
+
+## Время
+От атаки до полного восстановления — **198 секунд** (проверка Хермана 27.11, все команды вводились вручную). Лимит — 5 минут.

@@ -32,6 +32,17 @@ bash setup.sh
 segmenteerimist → jagab SSH võtmed → `ansible all -m ping` → playbookid 01, 03, 04, 02, 05, 06.
 Seejärel ava **<http://localhost:8080>**.
 
+### Windows ilma bashita (PowerShell)
+
+Kui arvutis on ainult Docker Desktop ja PowerShell (ilma WSL-i või Git Bashita):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\chaos_attack.ps1
+```
+
+Kõik `docker exec ...` käsud töötavad PowerShellis samamoodi.
+
 ### Samm-sammult (käsitsi)
 
 ```bash

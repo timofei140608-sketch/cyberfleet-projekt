@@ -11,6 +11,7 @@ KS 7.0 lõpuprojekt: NordicTech OÜ klientseadmete pargi ehitamine, tsentraalne 
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | võrguskeem, IP-plaan, rollid, turvameetmed, disainiotsused |
 | [INCIDENT_REPORT.md](INCIDENT_REPORT.md) | Chaos Monkey rünnaku analüüs ja taaste |
+| [docs/KONTROLL_OPETAJALE.md](docs/KONTROLL_OPETAJALE.md) | **kontrolljuhend õpetajale**: iga hindamiskriteerium, käsk ja oodatav tulemus |
 | [docs/E-ITS.md](docs/E-ITS.md) | E-ITS 2026 vastendus: varad ↔ moodulid ↔ meetmed |
 | [docs/evidence/](docs/evidence) | testide väljundid (ping, ansible ping, audit, taaste) |
 
